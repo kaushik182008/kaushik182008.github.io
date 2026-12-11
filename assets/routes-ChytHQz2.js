@@ -1,0 +1,1 @@
+import{E as e}from"./index-nFbCaDTG.js";var t=e(),n=({error:e})=>(0,t.jsxs)(`p`,{className:`p-8 text-center text-sm text-muted-foreground`,children:[`The game didn't load: `,e instanceof Error?e.message:`unknown error`]});export{n as errorComponent};

@@ -1,0 +1,1 @@
+import{E as e}from"./index-nFbCaDTG.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`p-8 text-center text-sm text-muted-foreground`,children:`Page not found.`});export{n as notFoundComponent};

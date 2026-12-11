@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head><script>
+/* Static-host stub: the live Lovable app fetches its leaderboard and score
+   submission from server functions. This site is fully static, so we answer
+   those two calls locally instead. */
+(function () {
+  var GET_ID = "f2183d547473cb6a57e374c18e7866708d805c459ee034a86a5d8005a2eb3430";
+  var POST_ID = "31d210756b317d0a26e6dd0f625f8901d0aee0a1d831506f1957101dc8e0de07";
+  var LEADERBOARD = JSON.parse('{"t":10,"i":0,"p":{"k":["result","error","context"],"v":[{"t":10,"i":1,"p":{"k":["players","error"],"v":[{"t":9,"i":2,"a":[{"t":10,"i":3,"p":{"k":["name","wins","losses"],"v":[{"t":1,"s":"boo"},{"t":0,"s":3},{"t":0,"s":4}]},"o":0},{"t":10,"i":4,"p":{"k":["name","wins","losses"],"v":[{"t":1,"s":"vathu madaya"},{"t":0,"s":1},{"t":0,"s":0}]},"o":0}],"o":0},{"t":2,"s":0}]},"o":0},{"t":2,"s":1},{"t":11,"i":5,"p":{"k":[],"v":[]},"o":0}]},"o":0}');
+  var realFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.indexOf(GET_ID) !== -1) {
+      return Promise.resolve(new Response(JSON.stringify(LEADERBOARD), {
+        status: 200,
+        headers: { "content-type": "application/json", "x-tss-serialized": "true" }
+      }));
+    }
+    if (url.indexOf(POST_ID) !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({ ok: true }),
+        { status: 200, headers: { "content-type": "application/json" } }));
+    }
+    return realFetch ? realFetch(input, init) : Promise.reject(new Error("fetch unavailable"));
+  };
+})();
+</script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/assets/styles-Bb2UuBBj.css" data-precedence="default"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" data-precedence="default"/><title>Rock · Paper · Scissors — outsmart the Mind reader</title><meta name="author" content="Lovable"/><meta name="twitter:site" content="@Lovable"/><meta name="description" content="Play Rock Paper Scissors or Lizard · Spock against a bot that learns your habits. Earn badges, track your stats and put your name on the Top players board."/><meta property="og:title" content="Rock · Paper · Scissors — outsmart the Mind reader"/><meta property="og:description" content="Play Rock Paper Scissors or Lizard · Spock against a bot that learns your habits. Earn badges, track your stats and put your name on the Top players board."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><link rel="modulepreload" href="/assets/index-nFbCaDTG.js"/><link rel="modulepreload" href="/assets/routes-ChytHQz2.js"/><link rel="modulepreload" href="/assets/routes-DP3JieiR.js"/><link rel="modulepreload" href="/assets/createLucideIcon-DD91NFTU.js"/><link rel="modulepreload" href="/assets/routes-bJLmEUe4.js"/><link rel="icon" href="/favicon.ico" type="image/x-icon"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<meta name="twitter:title" content="Rock · Paper · Scissors — outsmart the Mind reader"><meta name="twitter:description" content="Play Rock Paper Scissors or Lizard · Spock against a bot that learns your habits. Earn badges, track your stats and put your name on the Top players board."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4f5my3xr7g9rwb0mcpq64wmjea/bdf41144e3300593a8d54e5e4cb3d131_1796883543052.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4f5my3xr7g9rwb0mcpq64wmjea/bdf41144e3300593a8d54e5e4cb3d131_1796883543052.png"></head><body><!--$--><!--$--><div class="mx-auto flex min-h-screen w-full max-w-[1080px] flex-col px-4 pb-10 pt-5 sm:px-6"><header class="mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"><div class="flex min-w-0 items-center gap-3"><div aria-hidden="true" class="hidden size-11 shrink-0 place-items-center rounded-2xl bg-gradient-primary text-xl shadow-primary sm:grid">✌️</div><div class="min-w-0"><h1 class="truncate font-display text-[clamp(15px,4.4vw,28px)] font-extrabold leading-tight tracking-tight"><span class="text-gradient-brand">Rock · Paper · Scissors</span></h1><p class="truncate text-xs text-muted-foreground">Best of <!-- -->5<!-- --> · first to <!-- -->3<!-- --> wins</p></div></div><div class="flex shrink-0 gap-2"><a aria-label="C project" class="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-bold text-primary shadow-soft transition hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="/c-project"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-code-corner size-4" aria-hidden="true"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="m5 16-3 3 3 3"></path><path d="m9 22 3-3-3-3"></path></svg> <span class="hidden sm:inline">C project</span></a><button type="button" class="grid size-10 cursor-pointer place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-soft transition hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Turn sound off" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume2 lucide-volume-2 size-[18px]" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg></button><button type="button" class="grid size-10 cursor-pointer place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-soft transition hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="How to play"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark size-[18px]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></button></div></header><div class="grid flex-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_350px]"><main class="select-none rounded-[28px] border border-border bg-card p-4 shadow-panel backdrop-blur-md sm:p-6"><div class="grid gap-3 sm:grid-cols-[1.25fr_1fr_1.25fr]"><div class="flex min-w-0 flex-col gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Game</span><div role="radiogroup" aria-label="Game" class="flex rounded-full bg-well p-1"><button type="button" role="radio" aria-checked="true" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed bg-surface text-primary shadow-soft">Classic</button><button type="button" role="radio" aria-checked="false" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed text-muted-foreground hover:text-foreground">Lizard · Spock</button></div></div><div class="flex min-w-0 flex-col gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Best of</span><div role="radiogroup" aria-label="Best of" class="flex rounded-full bg-well p-1"><button type="button" role="radio" aria-checked="false" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed text-muted-foreground hover:text-foreground">3</button><button type="button" role="radio" aria-checked="true" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed bg-surface text-primary shadow-soft">5</button><button type="button" role="radio" aria-checked="false" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed text-muted-foreground hover:text-foreground">7</button></div></div><div class="flex min-w-0 flex-col gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Opponent</span><div role="radiogroup" aria-label="Opponent" class="flex rounded-full bg-well p-1"><button type="button" role="radio" aria-checked="true" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed bg-surface text-primary shadow-soft">🎲 Lucky</button><button type="button" role="radio" aria-checked="false" class="flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed text-muted-foreground hover:text-foreground">🧠 Mind reader</button></div></div></div><section aria-label="Match score" class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-3xl bg-well px-4 py-3.5"><div class="flex min-w-0 flex-col gap-1 items-start"><span class="max-w-full truncate text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">You</span><span data-testid="score-you" class="font-display text-4xl font-extrabold leading-none tabular-nums text-win">0</span><div class="flex gap-1.5" aria-hidden="true"><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i></div></div><div class="px-2 text-center"><div class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Draws</div><div data-testid="score-draws" class="font-display text-xl font-bold tabular-nums text-draw">0</div></div><div class="flex min-w-0 flex-col gap-1 items-end text-right"><span class="max-w-full truncate text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Lucky bot</span><span data-testid="score-cpu" class="font-display text-4xl font-extrabold leading-none tabular-nums text-lose">0</span><div class="flex gap-1.5" aria-hidden="true"><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i><i class="h-1.5 w-5 rounded-full transition-colors duration-200 bg-foreground/12"></i></div></div></section><section class="mt-6 flex items-end justify-center gap-[clamp(12px,5vw,40px)]"><div class="flex flex-col items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">🙂 You</span><div class="grid aspect-square w-[clamp(92px,26vw,132px)] place-items-center rounded-[28px] border border-border bg-surface text-[clamp(42px,11vw,66px)] leading-none shadow-soft transition-[border-color,box-shadow,opacity] duration-200 motion-reduce:animate-none" aria-hidden="true">✊</div></div><div class="mb-[clamp(34px,10vw,52px)] rounded-full bg-well px-3 py-1 text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground">VS</div><div class="flex flex-col items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">🎲<!-- --> <!-- -->Lucky bot</span><div class="grid aspect-square w-[clamp(92px,26vw,132px)] place-items-center rounded-[28px] border border-border bg-surface text-[clamp(42px,11vw,66px)] leading-none shadow-soft transition-[border-color,box-shadow,opacity] duration-200 motion-reduce:animate-none" aria-hidden="true">✊</div></div></section><p role="status" aria-live="polite" data-testid="verdict" class="mt-5 min-h-7 text-center font-display text-lg font-bold text-muted-foreground">Pick a hand to start</p><p class="min-h-4 text-center text-[11px] text-muted-foreground"></p><ol aria-label="Rounds this match" class="mt-3 flex min-h-8 flex-wrap justify-center gap-1.5"></ol><section class="mt-4 grid gap-2.5 sm:gap-3 grid-cols-3"><button type="button" aria-label="Play rock" disabled="" class="group relative flex min-w-0 cursor-pointer touch-manipulation flex-col items-center gap-2 rounded-3xl border border-border px-1 pb-3 pt-4 transition duration-150 enabled:hover:-translate-y-1 enabled:hover:border-primary/50 enabled:hover:shadow-primary enabled:active:translate-y-0 enabled:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none text-[clamp(30px,8vw,42px)] bg-tint-peach"><span class="transition-transform duration-150 group-enabled:group-hover:scale-110 motion-reduce:transition-none">✊</span><span class="max-w-full font-bold uppercase text-foreground/70 sm:text-[11px] sm:tracking-wider text-[10px] tracking-wider">Rock</span><kbd class="absolute right-2 top-2 hidden rounded-md bg-surface/80 px-1.5 py-0.5 font-sans text-[10px] font-bold text-muted-foreground sm:block">R</kbd></button><button type="button" aria-label="Play paper" disabled="" class="group relative flex min-w-0 cursor-pointer touch-manipulation flex-col items-center gap-2 rounded-3xl border border-border px-1 pb-3 pt-4 transition duration-150 enabled:hover:-translate-y-1 enabled:hover:border-primary/50 enabled:hover:shadow-primary enabled:active:translate-y-0 enabled:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none text-[clamp(30px,8vw,42px)] bg-tint-sky"><span class="transition-transform duration-150 group-enabled:group-hover:scale-110 motion-reduce:transition-none">✋</span><span class="max-w-full font-bold uppercase text-foreground/70 sm:text-[11px] sm:tracking-wider text-[10px] tracking-wider">Paper</span><kbd class="absolute right-2 top-2 hidden rounded-md bg-surface/80 px-1.5 py-0.5 font-sans text-[10px] font-bold text-muted-foreground sm:block">P</kbd></button><button type="button" aria-label="Play scissors" disabled="" class="group relative flex min-w-0 cursor-pointer touch-manipulation flex-col items-center gap-2 rounded-3xl border border-border px-1 pb-3 pt-4 transition duration-150 enabled:hover:-translate-y-1 enabled:hover:border-primary/50 enabled:hover:shadow-primary enabled:active:translate-y-0 enabled:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none text-[clamp(30px,8vw,42px)] bg-tint-lilac"><span class="transition-transform duration-150 group-enabled:group-hover:scale-110 motion-reduce:transition-none">✌️</span><span class="max-w-full font-bold uppercase text-foreground/70 sm:text-[11px] sm:tracking-wider text-[10px] tracking-wider">Scissors</span><kbd class="absolute right-2 top-2 hidden rounded-md bg-surface/80 px-1.5 py-0.5 font-sans text-[10px] font-bold text-muted-foreground sm:block">S</kbd></button></section><div class="mt-5 flex flex-wrap items-center justify-between gap-3"><p class="flex flex-wrap gap-1.5 text-xs tabular-nums"><span class="rounded-full bg-tint-peach px-2.5 py-1 font-semibold">🔥 Streak <!-- -->0</span><span class="rounded-full bg-tint-sun px-2.5 py-1 font-semibold">⭐ Best <!-- -->0</span><span class="rounded-full bg-tint-mint px-2.5 py-1 font-semibold">🏆 Matches won <!-- -->0</span></p><div class="flex gap-2"><button type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-muted-foreground shadow-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw size-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg> Restart</button><button type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-muted-foreground shadow-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out size-3.5" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg> Exit</button></div></div><p class="mt-3 hidden text-[11px] text-muted-foreground sm:block">Tip: play from the keyboard with the letters on the cards, or 1–<!-- -->3<!-- -->. Draws don&#x27;t break your streak.</p></main><aside class="rounded-[28px] border border-border bg-card p-4 shadow-panel backdrop-blur-md sm:p-5"><div role="tablist" aria-label="Scores and progress" class="mb-4 flex rounded-full bg-well p-1"><button type="button" role="tab" id="tab-board" aria-selected="true" aria-controls="side-panel" class="relative flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary bg-surface text-primary shadow-soft">Players</button><button type="button" role="tab" id="tab-history" aria-selected="false" aria-controls="side-panel" class="relative flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-muted-foreground hover:text-foreground">History</button><button type="button" role="tab" id="tab-stats" aria-selected="false" aria-controls="side-panel" class="relative flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-muted-foreground hover:text-foreground">Stats</button><button type="button" role="tab" id="tab-badges" aria-selected="false" aria-controls="side-panel" class="relative flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-muted-foreground hover:text-foreground">Badges 0/8</button></div><div id="side-panel" role="tabpanel" aria-labelledby="tab-board"><ol class="flex flex-col gap-1.5" data-testid="board"><li class="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm tabular-nums bg-well"><span class="text-center text-xs font-bold text-muted-foreground"><span class="text-lg leading-none">🥇</span></span><span class="min-w-0"><span class="block truncate font-semibold">boo</span><span class="mt-1 block h-1 overflow-hidden rounded-full bg-foreground/10"><span class="block h-full rounded-full bg-gradient-primary" style="width:43%"></span></span></span><span class="text-right"><span class="block font-bold text-win">3<small class="ml-1 font-medium text-muted-foreground">W</small></span><span class="block text-[11px] text-muted-foreground">4<!-- --> L · <!-- -->43<!-- -->%</span></span></li><li class="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm tabular-nums bg-well"><span class="text-center text-xs font-bold text-muted-foreground"><span class="text-lg leading-none">🥈</span></span><span class="min-w-0"><span class="block truncate font-semibold">vathu madaya</span><span class="mt-1 block h-1 overflow-hidden rounded-full bg-foreground/10"><span class="block h-full rounded-full bg-gradient-primary" style="width:100%"></span></span></span><span class="text-right"><span class="block font-bold text-win">1<small class="ml-1 font-medium text-muted-foreground">W</small></span><span class="block text-[11px] text-muted-foreground">0<!-- --> L · <!-- -->100<!-- -->%</span></span></li></ol></div></aside></div><p class="mt-5 text-center text-sm text-muted-foreground">This game is the web demonstration of our C Programming project.<!-- --> <a class="font-bold text-primary underline-offset-4 hover:underline" href="/c-project">See the C program, algorithm and flowchart</a></p></div><!--/$--><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-nFbCaDTG.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-nFbCaDTG.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-ChytHQz2.js","/assets/routes-DP3JieiR.js","/assets/createLucideIcon-DD91NFTU.js","/assets/routes-bJLmEUe4.js"]}}},matches:$R[10]=[$R[11]={i:"__root__#",u:1796950880942,s:"success",ssr:!0},$R[12]={i:"##",u:1796950881147,s:"success",l:$R[13]={players:$R[14]=[$R[15]={name:"boo",wins:3,losses:4},$R[16]={name:"vathu madaya",wins:1,losses:0}],error:null},ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-nFbCaDTG.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
+<aside
+	id="lovable-badge"
+	role="complementary"
+	dir="ltr"
+	lang="en"
+	aria-label="Edit with Lovable">
+	<a
+		id="lovable-badge-cta" 
+		target="_blank" 
+		href="https://lovable.dev/projects/lovp_4f5my3xr7g9rwb0mcpq64wmjea?utm_source=lovable-badge"
+		rel="noopener nofollow"
+		aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"/>
+      <stop offset=".394" stop-color="#FE3F21"/>
+      <stop offset=".608" stop-color="#F858BC"/>
+      <stop offset=".929" stop-color="#575ECF"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+</span>
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button 
+		id="lovable-badge-close"
+		aria-label="Dismiss"
+		title="Dismiss"
+		type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
+		</svg>
+	</button>
+</aside>
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
+</script>
+</body></html>
